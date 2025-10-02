@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<title>Carta Interactiva Profesional y Optimizada</title>
+<style>
+  :root {
+    --primary-color-1: #ec407a;
+    --primary-color-2: #ff5e7c;
+    --primary-color-3: #ff8aa9;
+    --background-gradient-start: #ffe1ec;
+    --background-gradient-end: #fccde1;
+    --letter-bg: #ffffffee;
+    --highlight-bg: #ffd0e0;
+    --highlight-border: #ff69b4;
+    --shadow-main: rgba(240, 113, 147, 0.3);
+    --shadow-element: rgba(233, 30, 70, 0.2);
+  }
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html, body {
+    height: 100%;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, var(--background-gradient-start), var(--background-gradient-end));
+    user-select: none;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+  }
+  /* Brillitos sutiles */
+  .sparkle {
+    position: fixed;
+    background: #fff;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 2px #fff);
+    opacity: 0.75;
+    animation: sparkle 10s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes sparkle {
+    0% { transform: translateY(-120vh) scale(1); opacity: 0.75; }
+    50% { opacity: 1;}
+    100% { transform: translateY(120vh) scale(0.35); opacity: 0;}
+  }
+  .sparkle:nth-child(1) { width: 7px; height: 7px; top: 3vh; left: 7vw; animation-delay: 0s;}
+  .sparkle:nth-child(2) { width: 6px; height: 6px; top: 15vh; left: 15vw; animation-delay: 2s;}
+  .sparkle:nth-child(3) { width: 10px; height: 10px; top: 10vh; left: 72vw; animation-delay: 1s;}
+  .sparkle:nth-child(4) { width: 5px; height: 5px; top: 20vh; left: 35vw; animation-delay: 3s;}
+  .sparkle:nth-child(5) { width: 9px; height: 9px; top: 7vh; left: 56vw; animation-delay: 1.5s;}
+  .sparkle:nth-child(6) { width: 4px; height: 4px; top: 12vh; left: 90vw; animation-delay: 4s;}
+
+  .card-wrapper {
+    max-width: 420px;
+    width: 95vw;
+    background: var(--letter-bg);
+    border-radius: 24px;
+    box-shadow: 0 1.5rem 3rem var(--shadow-main);
+    padding: 3rem 1.8rem 4rem 1.8rem;
+    position: relative;
+    overflow: visible;
+    will-change: transform;
+  }
+  .envelope {
+    position: relative;
+    height: 180px;
+    cursor: pointer;
+    overflow: visible;
+  }
+  .flap {
+    position: absolute;
+    top: -72px;
+    left: 50%;
+    width: 88%;
+    height: 102px;
+    background: linear-gradient(135deg, var(--primary-color-1), var(--primary-color-2));
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    border-radius: 24px 24px 54px 54px;
+    box-shadow: 0 0 25px var(--primary-color-1);
+    transform-origin: bottom center;
+    transform: translateX(-50%);
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+    will-change: transform;
+  }
+  .envelope.open .flap {
+    transform: translateX(-50%) rotateX(-120deg) scale(0.9);
+    box-shadow: 0 0 40px var(--primary-color-2);
+  }
+  .env-body {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 120px;
+    background: #ffbcd4;
+    border-radius: 0 0 24px 24px;
+    border: 2px solid var(--primary-color-3);
+    box-shadow: 0 7px 30px var(--shadow-element);
+    z-index: 10;
+    will-change: background;
+  }
+  .letter {
+    position: absolute;
+    top: 44px;
+    left: 50%;
+    width: 93%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 28px 36px;
+    box-shadow: 0 15px 35px rgba(231,73,132,0.24);
+    font-size: 1.18rem;
+    line-height: 1.6;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    user-select: text;
+    transition: all 0.8s cubic-bezier(.4,0,.2,1);
+    z-index: 20;
+  }
+  .envelope.open .letter {
+    opacity: 1;
+    pointer-events: auto;
+    top: 180px;
+  }
+  .emoji-header {
+    display: block;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 0.4rem;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
+    user-select: none;
+  }
+  .content p {
+    margin-bottom: 14px;
+  }
+  .highlight-box {
+    background: #ffcae2;
+    padding: 16px 18px;
+    margin: 24px auto 18px auto;
+    border-radius: 20px;
+    font-weight: 600;
+    font-style: italic;
+    max-width: 360px;
+    color: #29212e;
+    box-shadow: 0 6px 16px rgba(255,105,180,0.3);
+    user-select: text;
+  }
+  .signature {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-top: 28px;
+    letter-spacing: 0.25em;
+    user-select: text;
+  }
+
+  .btns {
+    margin-top: 48px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    user-select: none;
+  }
+  .btns button {
+    background: linear-gradient(45deg, var(--primary-color-2), var(--primary-color-3));
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 14px 38px;
+    box-shadow: 0 4px 24px rgba(255, 105, 180, 0.5);
+    transition: background-color 250ms ease, box-shadow 250ms ease;
+  }
+  .btns button:hover, .btns button:focus {
+    background: linear-gradient(135deg, var(--primary-color-1), var(--primary-color-2));
+    box-shadow: 0 4px 40px rgba(255, 94, 124, 0.9);
+  }
+  .btns button:focus {
+    outline: 3px solid var(--primary-color-1);
+  }
+</style>
+</head>
+<body>
+
+<!-- Brillitos de fondo animados para llamar atención -->
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+
+<!-- Contenedor principal -->
+<div class="container">
+  <div class="envelope" id="envelope" role="button" aria-pressed="false" tabindex="0" aria-label="Abrir carta interactiva">
+    <div class="flap" aria-hidden="true"></div>
+    <div class="env-body" aria-hidden="true"></div>
+    <div class="letter" id="letter" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <div class="emoji-header" id="heading" aria-label="Corazones y tren emoji">💙&nbsp;🚇</div>
+      <div class="content">
+        <p>Hola mi Alex, ¿cómo estás? 💙</p>
+        <p>Te pienso mucho y me haces falta, de verdad te quiero un montón.<br>
+          Ojalá todo te esté saliendo bien.<br>
+          Te mando un abrazo enorme y lleno de cariño 🤗💫.</p>
+        <div class="highlight-box">
+          Lendo, hice esto para ti ahahaha.<br>
+          No sé si me quedó como una obra de arte o como tarea de kinder, pero la intención es que te rías y sepas que te quiero un montón. 🙃
+        </div>
+        <p class="signature">TE A.</p>
+      </div>
+    </div>
+  </div>
+  <div class="btns">
+    <button id="btnOpen" aria-label="Abrir la carta">OPEN</button>
+    <button id="btnReset" aria-label="Resetear la carta">RESET</button>
+  </div>
+</div>
+
+<!-- Sonido al abrir-->
+<audio id="openSound" src="https://actions.google.com/sounds/v1/cartoon/pop.mp3" preload="auto"></audio>
+
+<script>
+  (() => {
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const openSound = document.getElementById('openSound');
+    const btnOpen = document.getElementById('btnOpen');
+    const btnReset = document.getElementById('btnReset');
+
+    let open = false;
+
+    const openCard = () => {
+      if(open) return;
+      open = true;
+      envelope.classList.add('open');
+      envelope.setAttribute('aria-pressed', 'true');
+      openSound.volume = 0.15;
+      openSound.play();
+      letter.focus();
+      letter.scrollIntoView({behavior: 'smooth', block: 'center'});
+    };
+
+    const resetCard = () => {
+      if(!open) return;
+      open = false;
+      envelope.classList.remove('open');
+      envelope.setAttribute('aria-pressed', 'false');
+      envelope.focus();
+    };
+
+    btnOpen.addEventListener('click', openCard);
+    btnReset.addEventListener('click', resetCard);
+
+    envelope.addEventListener('click', openCard);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCard();
+      }
+      if (e.key === 'Escape') {
+        resetCard();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
